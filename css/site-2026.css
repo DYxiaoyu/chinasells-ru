@@ -212,6 +212,8 @@ button{cursor:pointer}
 }
 .ix-chip:hover{color:#fff;border-color:rgba(255,255,255,.55)}
 .ix-chip.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:700}
+.ix-chip.ix-chip-any{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--ink);font-weight:700}
+.ix-chip.ix-chip-any:hover{background:#f0d49b;border-color:#f0d49b;color:var(--ink)}
 .ix-rail{
   width:min(1296px,calc(100% - 96px));margin:0 auto;
   display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
@@ -242,6 +244,14 @@ button{cursor:pointer}
 .ix-pcard .acts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
 .ix-pcard .go{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.32);padding-bottom:3px}
 .ix-pcard .go:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
+.ix-pcard-any{border-color:rgba(216,180,119,.55);background:#10283a}
+.ix-pcard-any .ph img{filter:saturate(.6) brightness(.64)}
+.ix-pcard-any .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,34,50,.1) 20%,rgba(16,34,50,.78) 100%)}
+.ix-pcard-any .ph .tag{z-index:2;color:#f0d49b;border:1px solid rgba(240,212,155,.3);background:rgba(10,23,35,.6)}
+.ix-pcard-any h3{color:#f0d49b}
+.ix-pcard-any .sub{color:rgba(255,255,255,.62)}
+.ix-pcard-any .go{color:#f0d49b;border-color:rgba(240,212,155,.5)}
+.ix-pcard-any .go:hover{color:#fff;border-color:#fff}
 .ix-add{
   height:28px;padding:0 9px;border:1px solid rgba(255,255,255,.24);background:transparent;
   color:rgba(255,255,255,.82);font-size:8px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;

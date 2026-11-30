@@ -1085,6 +1085,21 @@ body.catalog-v3 .catx-stat b{display:block;font-size:20px;line-height:1;color:#a
 body.catalog-v3 .catx-stat.is-text b{font-size:11px;line-height:1.1;padding-top:5px;letter-spacing:0}
 body.catalog-v3 .catx-stat span{display:block;margin-top:5px;font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#8a8171}
 
+body.catalog-v3 .catx-any{padding:27px 0 30px;background:#102232;color:#fff}
+body.catalog-v3 .catx-any-grid{display:grid;grid-template-columns:minmax(0,1.2fr) 390px;gap:66px;align-items:center}
+body.catalog-v3 .catx-any .kicker{color:#d8b477}
+body.catalog-v3 .catx-any h2{margin:10px 0 12px;max-width:760px;font-size:32px;line-height:1.08;letter-spacing:-.04em;color:#fff}
+body.catalog-v3 .catx-any-copy p{margin:0;max-width:700px;font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.62)}
+body.catalog-v3 .catx-any-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+body.catalog-v3 .catx-any-points span{position:relative;padding-left:12px;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.76)}
+body.catalog-v3 .catx-any-points span::before{content:"";position:absolute;left:0;top:4px;width:4px;height:4px;background:#d8b477}
+body.catalog-v3 .catx-any-cta{padding-left:32px;border-left:1px solid rgba(255,255,255,.16)}
+body.catalog-v3 .catx-any-cta b{display:block;font-size:15px;line-height:1.25;letter-spacing:-.01em}
+body.catalog-v3 .catx-any-cta p{margin:6px 0 13px;font-size:9.5px;line-height:1.55;color:rgba(255,255,255,.58)}
+body.catalog-v3 .catx-any-btn{display:flex;align-items:center;justify-content:center;height:36px;background:#d8b477;color:#102232;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+body.catalog-v3 .catx-any-btn:hover{background:#e7c78f}
+body.catalog-v3 .catx-any-link{display:inline-block;margin-top:10px;font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px}
+
 body.catalog-v3 .catx-layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:52px;padding:24px 0 54px}
 body.catalog-v3 .catx-index{position:sticky;top:92px;align-self:start;padding-top:10px}
 body.catalog-v3 .catx-index-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a8171}
@@ -1165,6 +1180,10 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
   body.catalog-v3 .catx-hero{padding-top:34px}
   body.catalog-v3 .catx-hero-grid{grid-template-columns:1fr;gap:20px;padding-bottom:22px}
   body.catalog-v3 .catx-hero-copy h1{font-size:38px}
+  body.catalog-v3 .catx-any{padding:24px 0 26px}
+  body.catalog-v3 .catx-any-grid{grid-template-columns:1fr;gap:20px}
+  body.catalog-v3 .catx-any h2{font-size:28px}
+  body.catalog-v3 .catx-any-cta{padding-left:0;padding-top:18px;border-left:0;border-top:1px solid rgba(255,255,255,.16)}
   body.catalog-v3 .catx-layout{grid-template-columns:1fr;display:block;gap:18px;padding-top:18px}
   body.catalog-v3 .catx-index{position:static;padding-top:0;width:100%}
   body.catalog-v3 .catx-index-head{display:none}
@@ -1182,6 +1201,12 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
   body.catalog-v3 .catx-hero{padding-top:28px}
   body.catalog-v3 .catx-hero-copy h1{font-size:30px;line-height:1.08}
   body.catalog-v3 .catx-hero-copy p{font-size:11px;line-height:1.6;margin-top:11px}
+  body.catalog-v3 .catx-any{padding:22px 0 24px}
+  body.catalog-v3 .catx-any h2{font-size:24px;line-height:1.12}
+  body.catalog-v3 .catx-any-copy p{font-size:10px;line-height:1.6}
+  body.catalog-v3 .catx-any-points{gap:7px 14px;margin-top:14px;padding-top:12px}
+  body.catalog-v3 .catx-any-cta b{font-size:14px}
+  body.catalog-v3 .catx-any-cta p{font-size:9px}
   body.catalog-v3 .catx-search{height:43px}
   body.catalog-v3 .catx-search input{font-size:11px}
   body.catalog-v3 .catx-chips{flex-wrap:wrap;gap:5px}

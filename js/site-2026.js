@@ -282,6 +282,12 @@
     function catNorm(s) {
       return (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[‐‑‎]/g, '-');
     }
+    function catPlural(n) {
+      var n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return 'направление';
+      if (n10 >= 2 && n10 <= 4 && !(n100 >= 12 && n100 <= 14)) return 'направления';
+      return 'направлений';
+    }
     function catSetOpen(item, open) {
       item.classList.toggle('open', open);
       var btn = item.querySelector('.catx-toggle');
@@ -317,7 +323,7 @@
         var shown = group.querySelectorAll('.catx-item:not([hidden])').length;
         group.hidden = shown === 0;
       });
-      if (catCount) catCount.textContent = q ? visible + ' из ' + catItems.length : catItems.length + ' направления';
+      if (catCount) catCount.textContent = q ? visible + ' из ' + catItems.length : catItems.length + ' ' + catPlural(catItems.length);
       if (catEmpty) catEmpty.hidden = visible > 0;
       catUpdateAll();
       if (!skipUrl) catSyncUrl();

@@ -1256,3 +1256,157 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
   body.catalog-v3 .catx-name b{font-size:11.5px}
   body.catalog-v3 .catx-panel-grid{padding-left:56px}
 }
+/* ---------- homepage hero gradient v4 ---------- */
+.ix-hero--gradient{
+  position:relative;display:flex;flex-direction:column;
+  min-height:0;height:calc(100svh - 79px);
+  background:var(--ink);overflow:hidden;
+}
+.ix-hero--gradient .ix-hero-media{
+  position:absolute;inset:0 0 82px 30%;z-index:0;
+  min-height:0;height:auto;overflow:hidden;
+}
+.ix-hero--gradient .ix-hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 48%;
+  filter:saturate(.6) contrast(1.06) brightness(.72);
+}
+.ix-hero--gradient .ix-hero-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--ink) 0%,rgba(13,27,40,.96) 18%,rgba(13,27,40,.62) 40%,rgba(13,27,40,.16) 66%,rgba(13,27,40,.04) 100%),
+    linear-gradient(0deg,rgba(7,18,28,.97) 0%,rgba(7,18,28,.62) 18%,rgba(7,18,28,.06) 45%,rgba(7,18,28,0) 70%),
+    radial-gradient(600px 480px at 16% 34%,rgba(25,62,91,.24),transparent 70%);
+}
+.ix-hero--gradient .ix-hero-copy{
+  position:relative;z-index:3;width:56%;flex:1 1 auto;min-height:0;
+  padding:clamp(26px,4.2vh,52px) 22px clamp(22px,4vh,45px) max(48px,calc((100vw - 1296px)/2));
+  display:flex;flex-direction:column;justify-content:center;
+}
+.ix-hero--gradient .kicker{font-size:9px;letter-spacing:.2em;color:var(--gold-soft);margin-bottom:0}
+.ix-hero--gradient h1{
+  margin-top:clamp(17px,3vh,26px);
+  font-size:clamp(44px,4.1vw,66px);line-height:.98;letter-spacing:-.055em;font-weight:700;
+}
+.ix-hero--gradient h1 span{display:block;color:var(--gold-soft)}
+.ix-hero--gradient h1 .last{color:#fff}
+.ix-hero--gradient .ix-hero-lead{
+  max-width:605px;margin-top:clamp(16px,2.6vh,27px);
+  font-size:14px;line-height:1.7;color:rgba(255,255,255,.66);
+}
+.ix-hero--gradient .ix-hero-lead strong{color:rgba(255,255,255,.92);font-weight:600}
+.ix-hero--gradient .ix-hero-actions{margin-top:clamp(18px,3vh,30px);gap:11px}
+.ix-hero--gradient .btn{height:49px;padding:0 22px;font-size:10px;font-weight:700;letter-spacing:.08em}
+.ix-hero-micro{
+  margin-top:13px;display:flex;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.38);
+}
+.ix-hero-micro i{width:5px;height:5px;border-radius:50%;background:var(--gold-soft);display:block}
+.ix-hero-facts{
+  display:flex;max-width:660px;margin-top:clamp(20px,3.4vh,38px);
+  padding-top:20px;border-top:1px solid rgba(255,255,255,.13);
+}
+.ix-hero-facts > div{padding-right:27px;margin-right:27px;border-right:1px solid rgba(255,255,255,.11)}
+.ix-hero-facts > div:last-child{padding-right:0;margin-right:0;border-right:0}
+.ix-hero-facts b{display:block;font-size:16px;line-height:1.1;letter-spacing:-.03em;color:#fff;font-weight:700}
+.ix-hero-facts span{display:block;margin-top:5px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.44)}
+
+.ix-hero--gradient .ix-hero-badge{
+  position:absolute;z-index:4;top:28px;right:max(48px,calc((100vw - 1296px)/2));
+  height:28px;padding:0 11px;display:flex;align-items:center;gap:9px;
+  border:1px solid rgba(231,199,143,.2);background:rgba(8,20,31,.6);backdrop-filter:blur(8px);
+  font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);
+}
+.ix-hero--gradient .ix-hero-badge i{width:6px;height:6px;border:1px solid var(--gold-soft);border-radius:50%;display:block}
+
+.ix-hero--gradient .ix-hero-caption{
+  left:auto;right:max(48px,calc((100vw - 1296px)/2));bottom:118px;z-index:4;
+  display:block;width:410px;text-align:right;
+  font-size:inherit;letter-spacing:normal;text-transform:none;color:#fff;
+}
+.ix-hero--gradient .ix-hero-caption small{
+  display:block;font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);
+}
+.ix-hero--gradient .ix-hero-caption p{
+  margin-top:8px;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-weight:700;color:#fff;
+}
+.ix-hero--gradient .ix-hero-caption p span{color:var(--gold-soft)}
+.ix-hero--gradient .ix-hero-caption i{display:none}
+
+.ix-hero--gradient .ix-contact{
+  right:max(48px,calc((100vw - 1296px)/2));bottom:24px;z-index:6;
+  width:520px;height:76px;padding:0 14px;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(9,23,36,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);
+}
+.ix-hero--gradient .ix-contact-head{margin:0;gap:12px;min-width:0}
+.ix-hero--gradient .ix-contact-head img{width:40px;height:40px;flex:0 0 40px}
+.ix-hero--gradient .ix-contact-head strong{font-size:13px}
+.ix-hero--gradient .ix-contact-head span{font-size:8px;margin-top:3px;white-space:nowrap}
+.ix-hero--gradient .ix-contact-actions{display:flex;gap:6px;margin-left:auto}
+.ix-hero--gradient .ix-contact-actions a{
+  min-height:30px;min-width:44px;padding:0 8px;
+  display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.09em;
+}
+.ix-hero--gradient .ix-contact-actions a b{font-size:8px;letter-spacing:.09em}
+.ix-hero--gradient .ix-contact-actions a i{font-size:10px}
+.ix-hero--gradient .ix-contact-more{display:none}
+
+.ix-hero--gradient .ix-figures{
+  position:relative;z-index:5;flex:0 0 82px;
+  background:rgba(6,17,27,.34);border-top:1px solid rgba(255,255,255,.12);border-bottom:0;
+}
+.ix-hero--gradient .ix-figures-inner{
+  width:min(1296px,calc(100% - 96px));min-height:82px;height:82px;
+}
+.ix-hero--gradient .ix-fig{border-left-color:rgba(255,255,255,.09);min-height:56px;gap:15px}
+.ix-hero--gradient .ix-fig strong{color:#fff;font-size:15px;font-weight:700}
+.ix-hero--gradient .ix-fig span{color:rgba(255,255,255,.42);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;max-width:190px}
+.ix-hero--gradient .ix-fig:last-child strong{color:var(--gold-soft)}
+
+@media (max-width:960px){
+  .ix-hero--gradient{height:auto;min-height:0;display:flex;flex-direction:column}
+  .ix-hero--gradient .ix-hero-copy{order:1;width:100%;flex:none;min-height:0;padding:48px 24px 34px}
+  .ix-hero--gradient .ix-hero-media{position:relative;inset:auto;order:2;flex:none;height:430px;min-height:430px}
+  .ix-hero--gradient .ix-hero-media img{object-position:center 48%}
+  .ix-hero--gradient .ix-hero-media::after{background:linear-gradient(0deg,rgba(13,27,40,.94) 0%,rgba(13,27,40,.22) 48%,rgba(13,27,40,.08) 100%)}
+  .ix-hero--gradient .ix-hero-badge{top:18px;right:18px}
+  .ix-hero--gradient .ix-hero-caption{display:none}
+  .ix-hero--gradient h1{font-size:clamp(36px,8vw,54px);line-height:1.02}
+  .ix-hero--gradient .ix-contact{left:14px;right:14px;bottom:14px;width:auto;height:auto;padding:12px;display:block}
+  .ix-hero--gradient .ix-contact-head{margin-bottom:10px}
+  .ix-hero--gradient .ix-contact-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:5px}
+  .ix-hero--gradient .ix-contact-actions a{min-height:32px;padding:0 7px}
+  .ix-hero--gradient .ix-figures{order:3;flex:none}
+  .ix-hero--gradient .ix-figures-inner{width:calc(100% - 48px);min-height:0;height:auto;padding:10px 0}
+  .ix-hero--gradient .ix-fig{padding-left:12px;gap:10px}
+  .ix-hero--gradient .ix-fig strong{font-size:18px}
+  .ix-hero--gradient .ix-fig span{font-size:7px}
+}
+@media (max-width:640px){
+  .ix-hero--gradient .ix-hero-copy{padding:38px 18px 30px}
+  .ix-hero--gradient h1{font-size:36px}
+  .ix-hero--gradient .ix-hero-lead{font-size:13px;margin-top:20px}
+  .ix-hero--gradient .ix-hero-media{height:390px;min-height:390px}
+  .ix-hero--gradient .ix-hero-actions .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:9px}
+  .ix-hero--gradient .ix-hero-facts{max-width:none;margin-top:22px;padding-top:14px}
+  .ix-hero--gradient .ix-hero-facts > div{padding-right:14px;margin-right:14px}
+  .ix-hero--gradient .ix-figures-inner{grid-template-columns:1fr;padding:0}
+}
+@media (max-height:760px) and (min-width:961px){
+  .ix-hero--gradient .ix-hero-copy{padding-top:24px;padding-bottom:22px}
+  .ix-hero--gradient h1{font-size:clamp(44px,4vw,54px);margin-top:14px}
+  .ix-hero--gradient .ix-hero-lead{font-size:12px;line-height:1.55;margin-top:14px;max-width:540px}
+  .ix-hero--gradient .ix-hero-actions{margin-top:16px}
+  .ix-hero--gradient .btn{height:43px;font-size:9px;padding:0 16px}
+  .ix-hero-micro{margin-top:8px;font-size:8px}
+  .ix-hero-facts{margin-top:17px;padding-top:12px}
+  .ix-hero-facts b{font-size:14px}.ix-hero-facts span{font-size:7px;margin-top:3px}
+  .ix-hero--gradient .ix-hero-caption{bottom:105px}
+  .ix-hero--gradient .ix-hero-caption p{font-size:17px}
+  .ix-hero--gradient .ix-hero-media{inset:0 0 70px 30%}
+  .ix-hero--gradient .ix-contact{height:68px}
+  .ix-hero--gradient .ix-contact-head img{width:34px;height:34px;flex-basis:34px}
+  .ix-hero--gradient .ix-figures{flex-basis:70px}
+  .ix-hero--gradient .ix-figures-inner{min-height:70px;height:70px}
+  .ix-hero--gradient .ix-fig strong{font-size:13px}.ix-hero--gradient .ix-fig span{font-size:6.5px}
+}

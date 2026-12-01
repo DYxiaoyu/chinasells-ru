@@ -34,17 +34,13 @@
   };
 
   try {
-    var body = JSON.stringify(payload);
-    if (navigator.sendBeacon) {
-      var blob = new Blob([body], { type: 'application/json' });
-      if (navigator.sendBeacon(endpoint, blob)) return;
-    }
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: body,
+      body: JSON.stringify(payload),
       keepalive: true,
-      mode: 'cors'
+      mode: 'cors',
+      credentials: 'omit'
     }).catch(function () {});
   } catch (e) {
     /* 统计失败不影响页面功能 */

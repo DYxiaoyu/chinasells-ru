@@ -1307,12 +1307,12 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
 }
 .ix-hero-facts > div{padding-right:27px;margin-right:27px;border-right:1px solid rgba(255,255,255,.11)}
 .ix-hero-facts > div:last-child{padding-right:0;margin-right:0;border-right:0}
-.ix-hero-facts b{display:block;font-size:16px;line-height:1.1;letter-spacing:-.03em;color:#fff;font-weight:700}
-.ix-hero-facts span{display:block;margin-top:5px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.44)}
+.ix-hero-facts b{display:block;font-size:10px;line-height:1.1;letter-spacing:.12em;color:var(--gold-soft);font-weight:700}
+.ix-hero-facts span{display:block;margin-top:6px;font-size:11px;line-height:1.25;letter-spacing:.03em;text-transform:none;color:rgba(255,255,255,.78);font-weight:500}
 
 .ix-hero--gradient .ix-hero-badge{
   position:absolute;z-index:4;top:28px;right:max(48px,calc((100vw - 1296px)/2));
-  height:28px;padding:0 11px;display:flex;align-items:center;gap:9px;
+  height:28px;padding:0 11px;display:flex;align-items:center;gap:9px;white-space:nowrap;
   border:1px solid rgba(231,199,143,.2);background:rgba(8,20,31,.6);backdrop-filter:blur(8px);
   font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);
 }
@@ -1390,6 +1390,8 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
   .ix-hero--gradient .ix-hero-actions .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:9px}
   .ix-hero--gradient .ix-hero-facts{max-width:none;margin-top:22px;padding-top:14px}
   .ix-hero--gradient .ix-hero-facts > div{padding-right:14px;margin-right:14px}
+  .ix-hero--gradient .ix-hero-facts b{font-size:9px}
+  .ix-hero--gradient .ix-hero-facts span{font-size:9px;margin-top:4px}
   .ix-hero--gradient .ix-figures-inner{grid-template-columns:1fr;padding:0}
 }
 @media (max-height:760px) and (min-width:961px){
@@ -1400,7 +1402,7 @@ body.catalog-v3 .catx-faq-grid p{font-size:9.5px;line-height:1.65;color:#655e51}
   .ix-hero--gradient .btn{height:43px;font-size:9px;padding:0 16px}
   .ix-hero-micro{margin-top:8px;font-size:8px}
   .ix-hero-facts{margin-top:17px;padding-top:12px}
-  .ix-hero-facts b{font-size:14px}.ix-hero-facts span{font-size:7px;margin-top:3px}
+  .ix-hero-facts b{font-size:9px}.ix-hero-facts span{font-size:9px;margin-top:3px}
   .ix-hero--gradient .ix-hero-caption{bottom:105px}
   .ix-hero--gradient .ix-hero-caption p{font-size:17px}
   .ix-hero--gradient .ix-hero-media{inset:0 0 70px 30%}

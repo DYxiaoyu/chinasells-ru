@@ -695,6 +695,22 @@ button{cursor:pointer}
 }
 .ix-case-profile:hover .ix-case-link{color:var(--ink);border-color:var(--ink)}
 
+/* cases: scope beyond the five video cases */
+.ix-case-scope{background:var(--ink);color:#fff;padding:66px 0}
+.ix-case-scope-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:start}
+.ix-case-scope h2{font-size:36px;line-height:1.1;letter-spacing:-.032em;margin-top:14px;max-width:560px}
+.ix-case-scope p{margin-top:16px;font-size:12.5px;line-height:1.72;color:rgba(255,255,255,.72);max-width:560px}
+.ix-case-scope-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.btn-gold{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--ink)}
+.btn-gold:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.ix-case-scope-link{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+.ix-case-scope-link:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
+.ix-case-scope-side{border-left:1px solid rgba(255,255,255,.16);padding-left:44px}
+.ix-case-scope-label{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.ix-case-scope-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none;padding:0}
+.ix-case-scope-tags li{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid rgba(255,255,255,.22);font-size:10.5px;color:rgba(255,255,255,.86)}
+.ix-case-scope-note{font-size:10px;color:rgba(255,255,255,.5);margin-top:16px;letter-spacing:.02em}
+
 /* ---------- contacts page ---------- */
 .ix-contact-page{padding:64px 0 60px;background:var(--paper)}
 .ix-contact-page .ix-section-head{margin-bottom:26px}
@@ -825,6 +841,12 @@ button{cursor:pointer}
   .ix-case-profile:nth-child(even) .media{order:0}
   .ix-case-profile:nth-child(even) .body{order:1}
   .ix-case-profile .body{padding:30px 24px}
+  .ix-case-scope{padding:52px 0}
+  .ix-case-scope-grid{grid-template-columns:1fr;gap:32px}
+  .ix-case-scope h2{font-size:30px}
+  .ix-case-scope-side{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding-left:0;padding-top:28px}
+  .ix-case-scope-actions{gap:18px}
+  .ix-case-scope-actions .btn{width:100%}
   .ix-contact-page{padding:50px 0 48px}
   .ix-contact-page-card{min-height:150px;padding:20px 18px}
   .ix-office-section{padding:50px 0}

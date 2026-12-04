@@ -416,7 +416,7 @@
       catCustom.className = 'catx-custom';
       catCustom.id = 'catxCustom';
       catCustom.hidden = true;
-      catCustom.innerHTML = '<div class="catx-custom-body"><div class="catx-custom-kicker">Запрос под подбор</div><h3 class="catx-custom-title"></h3><p class="catx-custom-text">В каталоге ниже — 30 направлений и примеры групп, а не весь ассортимент. Этой позиции в списке нет, но мы её берём: подберём фабрику, запросим образец, посчитаем цену, MOQ и срок.</p></div><div class="catx-custom-actions"><a class="catx-custom-cta" href="#">Обсудить запрос →</a><button class="catx-custom-reset" type="button" data-sug-all>Показать без фильтра</button></div>';
+      catCustom.innerHTML = '<div class="catx-custom-body"><div class="catx-custom-kicker">Подбор фабрики</div><h3 class="catx-custom-title"></h3><p class="catx-custom-text">В каталоге ниже — 30 направлений и примеры групп, а не весь ассортимент. Позиции может не быть в списке — берём её в работу: подберём фабрику, запросим образец, посчитаем цену, MOQ и срок.</p></div><div class="catx-custom-actions"><a class="catx-custom-cta" href="#">Обсудить запрос →</a><button class="catx-custom-reset" type="button" data-sug-all>Показать без фильтра</button></div>';
       catalogList.insertBefore(catCustom, catalogList.firstChild);
       return catCustom;
     }
@@ -441,7 +441,7 @@
       }
       if (catCount) {
         catCount.textContent = !q ? catItems.length + ' ' + catPlural(catItems.length)
-          : (hasMatch ? matched + ' из ' + catItems.length : 'Нет совпадений · все ' + catItems.length);
+          : (hasMatch ? matched + ' из ' + catItems.length : 'Под запрос · ' + catItems.length + ' ' + catPlural(catItems.length));
       }
       if (catEmpty) catEmpty.hidden = true;
       if (catSearchClear) catSearchClear.hidden = !q;
@@ -449,7 +449,7 @@
       if (custom) {
         if (q && !hasMatch) {
           var titleEl = custom.querySelector('.catx-custom-title');
-          if (titleEl) titleEl.textContent = '«' + q + '» — под запрос';
+          if (titleEl) titleEl.textContent = '«' + q + '» — в подбор';
           var cta = custom.querySelector('.catx-custom-cta');
           if (cta) cta.setAttribute('href', catQuoteUrl('website_catalog_search', q));
           custom.hidden = false;
@@ -480,8 +480,8 @@
             html += '<button class="catx-sug-item" type="button" role="option" data-sug-cat="' + catEsc(x.item.getAttribute('data-cat')) + '"><span class="catx-sug-title">' + catEsc(title) + '</span><span class="catx-sug-meta">' + catEsc(meta) + '</span><span class="catx-sug-arrow">→</span></button>';
           });
         } else {
-          html = '<div class="catx-sug-empty catx-sug-none"><b>«' + catEsc(q) + '» — под подбор</b>'
-            + '<p>В каталоге 30 направлений и примеры групп, а не весь ассортимент. Точного совпадения нет — позицию берём под запрос: фабрика, образец, цена, MOQ.</p>'
+          html = '<div class="catx-sug-empty catx-sug-none"><b>«' + catEsc(q) + '» — возьмём в подбор</b>'
+            + '<p>В каталоге 30 направлений и примеры групп, а не весь ассортимент. Позиции может не быть в списке — это нормально: подберём фабрику, запросим образец, посчитаем цену и MOQ.</p>'
             + '<a class="catx-sug-cta" href="' + catEsc(catQuoteUrl('website_catalog_search', q)) + '">Обсудить запрос →</a>'
             + '<div class="catx-sug-pop"><span>Часто ищут:</span>'
             + CAT_POPULAR.map(function (w) { return '<button class="catx-sug-chip" type="button" data-sug-q="' + catEsc(w) + '">' + catEsc(w) + '</button>'; }).join('')

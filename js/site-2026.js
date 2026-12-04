@@ -406,7 +406,7 @@
     }
     function catQuoteUrl(source, q) {
       var url = 'https://hyjj.shop/quote?source=' + source;
-      if (q) url += '&q=' + encodeURIComponent(q);
+      if (q) url += '&product=' + encodeURIComponent(q);
       return url;
     }
     var catCustom = null;
@@ -560,7 +560,18 @@
 
     if (catSearch) {
       catSearch.addEventListener('focus', function () { catShowSuggest(); });
-      catSearch.addEventListener('input', function () { catApply(); catShowSuggest(); });
+      var catTrackTimer = null;
+      catSearch.addEventListener('input', function () {
+        catApply(); catShowSuggest();
+        if (catTrackTimer) window.clearTimeout(catTrackTimer);
+        catTrackTimer = window.setTimeout(function () {
+          var q = catSearch.value.trim();
+          if (!q) return;
+          var hits = 0;
+          catItems.forEach(function (item) { if (catScore(item, q) > 0) hits++; });
+          track('catalog_search', { query: q, results: hits, status: hits ? 'match' : 'request' });
+        }, 1200);
+      });
       catSearch.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown') { e.preventDefault(); catSetActiveSug(1); return; }
         if (e.key === 'ArrowUp') { e.preventDefault(); catSetActiveSug(-1); return; }
@@ -639,20 +650,43 @@
       if (catSearchSide && !catSearchSide.contains(e.target)) catHideSuggest();
     });
 
-    $all('.catx-chips button').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var q = chip.getAttribute('data-q') || '';
-        var cat = chip.getAttribute('data-cat') || '';
-        if (catSearch) catSearch.value = q;
-        catItems.forEach(function (i) { catSetOpen(i, false); });
-        var row = catFindByCat(cat);
-        if (row) catSetOpen(row, true);
-        catApply();
-        catHideSuggest();
-        if (row) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        track('catalog_quick_search', { query: q, category: cat });
+    function catBindChips() {
+      $all('.catx-chips button').forEach(function (chip) {
+        if (chip.getAttribute('data-bound')) return;
+        chip.setAttribute('data-bound', '1');
+        chip.addEventListener('click', function () {
+          var q = chip.getAttribute('data-q') || '';
+          var cat = chip.getAttribute('data-cat') || '';
+          if (catSearch) catSearch.value = q;
+          catItems.forEach(function (i) { catSetOpen(i, false); });
+          var row = catFindByCat(cat);
+          if (row) catSetOpen(row, true);
+          catApply();
+          catHideSuggest();
+          if (row) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          track('catalog_quick_search', { query: q, category: cat });
+        });
       });
-    });
+    }
+    catBindChips();
+    (function catLoadHotQueries() {
+      var box = document.querySelector('.catx-chips');
+      if (!box || !window.fetch) return;
+      fetch('data/hot-queries.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.queries || !data.queries.length) return;
+          var list = data.queries.slice(0, 8).map(function (x) {
+            return typeof x === 'string' ? { q: x, cat: '' } : { q: x.q || '', cat: x.cat || '' };
+          }).filter(function (x) { return x.q; });
+          if (!list.length) return;
+          box.innerHTML = list.map(function (x) {
+            return '<button type="button" data-q="' + catEsc(x.q) + '"' + (x.cat ? ' data-cat="' + catEsc(x.cat) + '"' : '') + '>' + catEsc(x.q) + '</button>';
+          }).join('');
+          catBindChips();
+        })
+        .catch(function () {});
+    })();
 
     var reset = $('#catxReset');
     if (reset) reset.addEventListener('click', function () {

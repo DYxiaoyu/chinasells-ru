@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-04",
+  "source": "seed — 人工按俄罗斯市场常见需求拟定，待 GA4 / CRM 导出真实数据后替换",
+  "note": "queries 顺序即官网目录页热词顺序；cat 对应 catalog.html 的 data-cat，缺省则只填入搜索词不展开分类",
+  "queries": [
+    { "q": "постельное бельё", "cat": "textile" },
+    { "q": "дрель", "cat": "tools" },
+    { "q": "медтехника", "cat": "medical" },
+    { "q": "СИЗ", "cat": "ppe" },
+    { "q": "упаковка", "cat": "packaging" },
+    { "q": "детские игрушки", "cat": "kids" },
+    { "q": "автоаксессуары", "cat": "auto" },
+    { "q": "посуда", "cat": "home" }
+  ]
+}

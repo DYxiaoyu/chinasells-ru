@@ -278,6 +278,13 @@
     var catCount = $('#catCount');
     var catEmpty = $('#emptyState');
     var catAll = $('#catxAll');
+    var catSuggest = $('#catSuggest');
+    var catSearchClear = $('#catSearchClear');
+    var catSearchSide = document.querySelector('.catx-search-side');
+    var catActiveSug = -1;
+
+    var CAT_ALIASES = {"clothing":["Женская одежда","Мужская одежда","Детская одежда","Спортивная одежда","Верхняя одежда","Обувь","Нижнее бельё и носки","Домашняя одежда","Трикотаж","Джинсовая одежда","Куртки и пуховики","Головные уборы","Аксессуары","платье","куртка","джинсы","футболка","носки","белье","пуховик","clothing","服装"],"textile":["Постельное бельё","Полотенца","Пледы и одеяла","Подушки","Матрасы","Шторы и тюль","Скатерти и салфетки","Кухонный текстиль","Ткани и материалы","Ковры","Покрывала","Фурнитура для текстиля","простыня","наволочка","одеяло","подушка","матрас","скатерть","полотенце","плед","шторы","тюль","ткань","лен","хлопок","бамбук","textile","纺织品","家纺"],"home":["Посуда","Кухонные принадлежности","Хранение и органайзеры","Уборка и бытовая химия","Декор и текстиль для дома","Товары для ванной","Стеллажи и полки","Зеркала","Мусорные баки и вёдра","Товары для стирки","Ароматы для дома","Садовые товары","посуда","кастрюля","сковорода","чайник","контейнер","органайзер","декор","свеча","ваза","home","家居","家居用品"],"electronics":["Бытовая техника","Мелкая техника","Аудио и наушники","Освещение и лампы","Умные устройства","Аксессуары и зарядки","Кабели и адаптеры","Компьютерная периферия","Телевизоры и мониторы","Смарт-часы и трекеры","Источники питания","Электроника для кухни","телефон","ноутбук","телевизор","наушники","колонка","зарядка","гаджет","умные часы","electronics","电子产品","数码"],"furniture":["Корпусная мебель","Мягкая мебель","Офисная мебель","Мебель для кухни","Садовая мебель","Столы и стулья","Комплектующие","Мебельная фурнитура","Дверная фурнитура","Стеллажи и шкафы","Зеркала и стекло","диван","кровать","стол","стул","шкаф","полка","матрас","мебель","furniture","家具"],"sport":["Тренажёры","Фитнес-аксессуары","Туризм и кемпинг","Реабилитация","Спортивные аксессуары","Велосипеды и самокаты","Йога и пилатес","Единоборства","Зимний спорт","Плавание","Туристическая посуда","гантель","тренажер","коврик для йоги","палатка","велосипед","самокат","фитнес","sport","运动","健身"],"tools":["Электроинструмент","Ручной инструмент","Оснастка и расходники","Станки и оборудование","Сварочное оборудование","Измерительный инструмент","Садовая техника","Компрессоры и насосы","Генераторы","Клининговое оборудование","Крепёж","дрель","шуруповерт","болгарка","пила","лобзик","отвертка","ключ","сварочный аппарат","компрессор","насос","станок","tools","工具","电动工具"],"medical":["Медтехника для дома","Реабилитация","Уход и гигиена","Расходные материалы","Диагностика","Ортопедия","Медмебель","Лабораторное оборудование","Перевязочные материалы","Дезинфекция","термометр","тонометр","ингалятор","медицинская маска","халат","костыли","инвалидная коляска","бинт","шприц","medical","医疗","医疗器械"],"packaging":["Картонная тара","Гибкая упаковка","Стрейч и скотч","Одноразовая посуда","Брендированная упаковка","Пакеты и сумки","Пузырчатая плёнка","Этикетки и стикеры","Лотки и контейнеры","Упаковочные машины","коробка","картонная коробка","пакет","пленка","стрейч","скотч","мешок","бутылка","крышка","этикетка","контейнер","packaging","包装","纸箱"],"auto":["Аксессуары","Тюнинг","Расходники","Электроника для авто","Инструмент для СТО","Автохимия","Шины и диски","Запчасти","Мотоэкипировка","Зарядные станции для EV","автоаксессуары","коврики","чехлы","держатель","тюнинг","масло","фильтр","шины","диски","запчасти","auto","汽车用品","汽配"],"kids":["Коляски и автокресла","Детская мебель","Питание и бутылочки","Игрушки и конструкторы","Подгузники и гигиена","Товары для беременных","Развивающие наборы","Школьные товары","Детский текстиль","Радионяни и мониторы","игрушки","конструктор","коляска","автокресло","подгузники","бутылочка","детская одежда","школьные товары","toys","玩具","母婴"],"pets":["Корма и лакомства","Аксессуары для собак","Аксессуары для кошек","Лежаки и домики","Переноски","Игрушки для животных","Уход и груминг","Наполнители","Вольеры и клетки","Миски и поилки","корм","поводок","ошейник","лежанка","когтеточка","наполнитель","миска","pets","宠物用品"],"beauty":["Уход за лицом","Уход за телом","Декоративная косметика","Средства для волос","Маникюр и педикюр","Парфюмерия","Косметические инструменты","Упаковка для косметики","Средства гигиены","Маски и патчи","крем","шампунь","косметика","макияж","маникюр","парфюм","beauty","美妆","化妆品"],"ppe":["Спецодежда","Защита головы","Защита глаз и лица","Защита рук","Защита ног","Дыхательная защита","Защита слуха","Средства от падения","Сигнальные жилеты","Аптечки","спецодежда","перчатки","каска","респиратор","защитные очки","жилет","аптечка","ppe","劳保","安全防护"],"office":["Бумага и блокноты","Ручки и карандаши","Папки и архивы","Офисные принадлежности","Шредеры и ламинаторы","Доски и флипчарты","Органайзеры для стола","Штемпели и печати","Канцелярские наборы","Бумага для печати","бумага","ручка","папка","степлер","канцелярия","принтер","ламинатор","office","办公用品","文具"],"building":["Плитка и керамогранит","Напольные покрытия","Ламинат и паркет","Обои","Краски и лаки","Сантехника","Электрика и кабель","Крепёж и метизы","Двери и окна","Гидроизоляция","плитка","ламинат","обои","краска","цемент","гипсокартон","профиль","двери","окна","building","建材","装修"],"industrial":["Станки","Насосы","Пищевое оборудование","Упаковочное оборудование","Компрессоры","Автоматика","станок","насос","компрессор","конвейер","пищевое оборудование","упаковочное оборудование","industrial","工业设备","机械"],"electrical":["Кабель","Автоматы","Розетки и выключатели","Освещение","Низковольтная автоматика","кабель","провод","автомат","розетка","выключатель","лампа","светильник","electrical","电气","电线"],"plumbing":["Смесители","Трубы","Фитинги","Водонагреватели","Радиаторы","Комплекты","смеситель","труба","фитинг","радиатор","бойлер","унитаз","раковина","plumbing","水暖","卫浴"],"garden":["Садовый инструмент","Кашпо","Уличная мебель","Освещение","Декор","лопата","грабли","горшок","кашпо","газон","мангал","качели","garden","园艺","户外"],"chemistry":["Бытовая химия","Чистящие средства","Автохимия","Хозтовары","Расходники","моющее средство","чистящее средство","порошок","гель","автохимия","тряпки","chemistry","化工","清洁用品"],"horeca":["Кухонное оборудование","Посуда","Барный инвентарь","Торговое оборудование","Мебель для зала","посуда","кофемашина","холодильник","витрина","бар","кухонное оборудование","horeca","餐饮设备"],"promo":["Сумки","Кружки","Канцелярия","Электроника","Текстиль","сувенир","кружка","ручка","футболка","подарок","брендирование","promo","礼品","定制"],"bags":["Сумки","Рюкзаки","Чемоданы","Кошельки","Ремни","сумка","рюкзак","чемодан","кошелек","ремень","bags","箱包"],"shoes":["Кроссовки","Ботинки","Сандалии","Домашняя обувь","Аксессуары","кроссовки","ботинки","сандалии","тапочки","сапоги","shoes","鞋"],"jewelry":["Серебро","Бижутерия","Часы","Аксессуары","серебро","золото","кольцо","сережки","цепочка","часы","бижутерия","jewelry","珠宝","首饰"],"climate":["Кондиционеры","Вентиляция","Обогреватели","Комплектующие","кондиционер","сплит-система","вентиляция","обогреватель","вентилятор","тепловая пушка","climate","空调","通风"],"power":["Генераторы","ИБП","Солнечные панели","Аккумуляторы","генератор","ибп","солнечная панель","аккумулятор","инвертор","power","电源","储能"],"security":["Камеры","Домофоны","Сигнализация","СКУД","камера","видеонаблюдение","домофон","сигнализация","скуд","замок","security","安防","监控"],"measure":["Мультиметры","Датчики","Весы","Калибровка","мультиметр","весы","датчик","линейка","штангенциркуль","калибр","measure","测量仪器"]};
+    var CAT_STOP = { 'и':1,'в':1,'во':1,'на':1,'по':1,'с':1,'со':1,'для':1,'из':1,'от':1,'до':1,'под':1,'или':1,'а':1,'купить':1,'куплю':1,'цена':1,'цены':1,'заказать':1,'заказ':1,'оптом':1,'опт':1,'товар':1,'товары':1,'нужен':1,'нужна':1,'нужно':1,'поставка':1,'доставка':1,'китай':1,'китая':1,'россия':1,'россии':1,'производство':1,'фабрика':1,'поиск':1,'найти':1,'the':1,'and':1,'for':1,'from':1,'with':1,'buy':1 };
 
     function catNorm(s) {
       return (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[‐‑‎]/g, '-');
@@ -287,6 +294,47 @@
       if (n10 === 1 && n100 !== 11) return 'направление';
       if (n10 >= 2 && n10 <= 4 && !(n100 >= 12 && n100 <= 14)) return 'направления';
       return 'направлений';
+    }
+    function catTokens(q) {
+      return catNorm(q)
+        .replace(/[^a-zа-яё0-9\u4e00-\u9fff]+/g, ' ')
+        .split(' ')
+        .filter(function (t) { return t && (t.length > 1 || /[\u4e00-\u9fff]/.test(t)) && !CAT_STOP[t]; });
+    }
+    function catItemTitle(item) {
+      var b = item.querySelector('.catx-name b');
+      return b ? b.textContent.trim() : '';
+    }
+    function catItemMeta(item) {
+      var meta = item.querySelector('.catx-meta');
+      var small = item.querySelector('.catx-name small');
+      return [meta ? meta.textContent.trim() : '', small ? small.textContent.trim() : ''].filter(Boolean).join(' · ');
+    }
+    function catHay(item) {
+      var title = catItemTitle(item);
+      var extra = CAT_ALIASES[item.getAttribute('data-cat')] || [];
+      var panel = item.querySelector('.catx-panel');
+      return catNorm([
+        title,
+        item.getAttribute('data-search') || '',
+        extra.join(' '),
+        panel ? panel.textContent : ''
+      ].join(' '));
+    }
+    function catScore(item, q) {
+      var tokens = catTokens(q);
+      if (!tokens.length) return 0;
+      var title = catNorm(catItemTitle(item));
+      var hay = catHay(item);
+      var score = 0, matched = 0;
+      tokens.forEach(function (t) {
+        if (title.indexOf(t) !== -1) { score += 6; matched++; }
+        else if (hay.indexOf(t) !== -1) { score += 2; matched++; }
+      });
+      return matched ? score : 0;
+    }
+    function catEsc(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function catSetOpen(item, open) {
       item.classList.toggle('open', open);
@@ -311,11 +359,10 @@
       try { window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '')); } catch (e) {}
     }
     function catApply(skipUrl) {
-      var q = catNorm(catSearch ? catSearch.value.trim() : '');
+      var q = catSearch ? catSearch.value.trim() : '';
       var visible = 0;
       catItems.forEach(function (item) {
-        var hay = catNorm((item.getAttribute('data-search') || '') + ' ' + item.textContent);
-        var ok = !q || hay.indexOf(q) !== -1;
+        var ok = !q || catScore(item, q) > 0;
         item.hidden = !ok;
         if (ok) visible++;
       });
@@ -325,9 +372,78 @@
       });
       if (catCount) catCount.textContent = q ? visible + ' из ' + catItems.length : catItems.length + ' ' + catPlural(catItems.length);
       if (catEmpty) catEmpty.hidden = visible > 0;
+      if (catSearchClear) catSearchClear.hidden = !q;
       catUpdateAll();
       if (!skipUrl) catSyncUrl();
     }
+    function catRenderSuggest() {
+      if (!catSuggest || !catSearch) return;
+      var q = catSearch.value.trim();
+      var html = '';
+      if (!q) {
+        html = '<div class="catx-sug-head">Поиск по каталогу</div><div class="catx-sug-empty"><b>Ищите товар, а не только раздел</b><p>Например: «дрель», «постельное бельё», «термометр», «картонная коробка».</p></div>';
+      } else {
+        var ranked = catItems.map(function (item) { return { item: item, score: catScore(item, q) }; })
+          .filter(function (x) { return x.score > 0; })
+          .sort(function (a, b) { return b.score - a.score; })
+          .slice(0, 6);
+        if (ranked.length) {
+          html = '<div class="catx-sug-head">Направления · ' + ranked.length + '</div>';
+          ranked.forEach(function (x) {
+            var title = catItemTitle(x.item);
+            var meta = catItemMeta(x.item);
+            html += '<button class="catx-sug-item" type="button" role="option" data-sug-cat="' + catEsc(x.item.getAttribute('data-cat')) + '"><span class="catx-sug-title">' + catEsc(title) + '</span><span class="catx-sug-meta">' + catEsc(meta) + '</span><span class="catx-sug-arrow">→</span></button>';
+          });
+        } else {
+          html = '<div class="catx-sug-empty"><b>Точного совпадения нет</b><p>Это не значит, что товара нет. Опишите позицию, объём и требования — подберём фабрику под запрос.</p><a href="https://hyjj.shop/quote?source=website_catalog_search">Описать товар →</a><button class="catx-sug-all" type="button" data-sug-all>Показать все направления</button></div>';
+        }
+      }
+      catSuggest.innerHTML = html;
+      catActiveSug = -1;
+    }
+    function catShowSuggest() {
+      if (!catSuggest) return;
+      catRenderSuggest();
+      catSuggest.hidden = false;
+    }
+    function catHideSuggest() {
+      if (!catSuggest) return;
+      catSuggest.hidden = true;
+      catActiveSug = -1;
+    }
+    function catChoose(item) {
+      if (!item) return;
+      catItems.forEach(function (other) { if (other !== item) catSetOpen(other, false); });
+      catSetOpen(item, true);
+      catApply();
+      catSyncUrl();
+      if (catSearch) catSearch.focus();
+      catHideSuggest();
+      item.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      track('catalog_search_select', { query: catItemTitle(item), category: item.getAttribute('data-cat') });
+    }
+    function catFindByCat(cat) {
+      return catItems.filter(function (i) { return i.getAttribute('data-cat') === cat; })[0];
+    }
+    function catSetActiveSug(delta) {
+      if (!catSuggest) return;
+      var items = $all('.catx-sug-item', catSuggest);
+      if (!items.length) return;
+      catActiveSug = (catActiveSug + delta + items.length) % items.length;
+      items.forEach(function (el, i) { el.classList.toggle('is-active', i === catActiveSug); });
+      items[catActiveSug].scrollIntoView({ block: 'nearest' });
+    }
+
+    catItems.forEach(function (item) {
+      var tags = item.querySelector('.catx-tags');
+      if (tags && !tags.querySelector('.catx-tag-more')) {
+        var more = document.createElement('a');
+        more.className = 'catx-tag-more';
+        more.href = 'https://hyjj.shop/quote?source=website_catalog_more';
+        more.textContent = '+ под запрос';
+        tags.appendChild(more);
+      }
+    });
 
     catItems.forEach(function (item) {
       var btn = item.querySelector('.catx-toggle');
@@ -353,11 +469,61 @@
     }
 
     if (catSearch) {
-      catSearch.addEventListener('input', function () { catApply(); });
+      catSearch.addEventListener('focus', function () { catShowSuggest(); });
+      catSearch.addEventListener('input', function () { catApply(); catShowSuggest(); });
       catSearch.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { catSearch.value = ''; catApply(); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); catSetActiveSug(1); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); catSetActiveSug(-1); return; }
+        if (e.key === 'Enter') {
+          if (catSuggest && !catSuggest.hidden) {
+            var items = $all('.catx-sug-item', catSuggest);
+            if (catActiveSug >= 0 && items[catActiveSug]) {
+              e.preventDefault();
+              catChoose(catFindByCat(items[catActiveSug].getAttribute('data-sug-cat')));
+              return;
+            }
+            if (items.length === 1) {
+              e.preventDefault();
+              catChoose(catFindByCat(items[0].getAttribute('data-sug-cat')));
+              return;
+            }
+          }
+        }
+        if (e.key === 'Escape') {
+          if (catSuggest && !catSuggest.hidden) { catHideSuggest(); }
+          else { catSearch.value = ''; catApply(); }
+        }
       });
     }
+
+    if (catSearchClear) {
+      catSearchClear.addEventListener('click', function () {
+        if (!catSearch) return;
+        catSearch.value = '';
+        catApply();
+        catShowSuggest();
+        catSearch.focus();
+      });
+    }
+
+    if (catSuggest) {
+      catSuggest.addEventListener('click', function (e) {
+        var allBtn = e.target.closest('[data-sug-all]');
+        if (allBtn) {
+          if (catSearch) catSearch.value = '';
+          catApply();
+          catHideSuggest();
+          if (catSearch) catSearch.focus();
+          return;
+        }
+        var row = e.target.closest('.catx-sug-item');
+        if (row) catChoose(catFindByCat(row.getAttribute('data-sug-cat')));
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (catSearchSide && !catSearchSide.contains(e.target)) catHideSuggest();
+    });
 
     $all('.catx-chips button').forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -365,10 +531,11 @@
         var cat = chip.getAttribute('data-cat') || '';
         if (catSearch) catSearch.value = q;
         catItems.forEach(function (i) { catSetOpen(i, false); });
-        var row = catItems.filter(function (i) { return i.getAttribute('data-cat') === cat; })[0];
+        var row = catFindByCat(cat);
         if (row) catSetOpen(row, true);
         catApply();
-        if (row) row.scrollIntoView({ block: 'start' });
+        catHideSuggest();
+        if (row) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
         track('catalog_quick_search', { query: q, category: cat });
       });
     });
@@ -378,12 +545,13 @@
       if (catSearch) { catSearch.value = ''; catSearch.focus(); }
       catItems.forEach(function (i) { catSetOpen(i, false); });
       catApply();
+      catShowSuggest();
     });
 
     var params = new URLSearchParams(window.location.search);
     var initialCat = params.get('cat');
     if (initialCat) {
-      var initialRow = catItems.filter(function (i) { return i.getAttribute('data-cat') === initialCat; })[0];
+      var initialRow = catFindByCat(initialCat);
       if (initialRow) {
         catSetOpen(initialRow, true);
         window.setTimeout(function () { initialRow.scrollIntoView({ block: 'start', behavior: 'auto' }); }, 80);

@@ -75,16 +75,24 @@
           <p>30 направлений, 120 товарных групп и более 250 подкатегорий — стартовая карта. Берём в работу любые товары: нестандартные позиции, OEM и собственный бренд, редкие комплектующие. Конкретные модели, MOQ и сроки подбираем под запрос.</p>
         </div>
         <div class="catx-search-side">
-          <label class="catx-search" for="catSearch">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
-            <input id="catSearch" type="search" placeholder="Найти категорию или товар" autocomplete="off">
-          </label>
+          <div class="catx-search-wrap">
+            <label class="catx-search" for="catSearch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+              <input id="catSearch" type="search" placeholder="Товар, материал, бренд или категория" autocomplete="off" aria-autocomplete="list" aria-controls="catSuggest">
+              <button class="catx-search-clear" type="button" id="catSearchClear" aria-label="Очистить поиск" hidden>×</button>
+            </label>
+            <div class="catx-suggest" id="catSuggest" role="listbox" aria-label="Подсказки поиска" hidden></div>
+          </div>
+          <p class="catx-search-hint"><b>Поиск по 30 направлениям и 250+ подкатегориям.</b> Можно ввести товар, материал или задачу — не только название раздела.</p>
           <div class="catx-chips" aria-label="Частые запросы">
             <button type="button" data-q="постельное бельё" data-cat="textile">постельное бельё</button>
-            <button type="button" data-q="электроинструмент" data-cat="tools">электроинструмент</button>
+            <button type="button" data-q="дрель" data-cat="tools">дрель</button>
             <button type="button" data-q="медтехника" data-cat="medical">медтехника</button>
             <button type="button" data-q="СИЗ" data-cat="ppe">СИЗ</button>
             <button type="button" data-q="упаковка" data-cat="packaging">упаковка</button>
+            <button type="button" data-q="детские игрушки" data-cat="kids">детские игрушки</button>
+            <button type="button" data-q="автоаксессуары" data-cat="auto">автоаксессуары</button>
+            <button type="button" data-q="посуда" data-cat="horeca">посуда</button>
           </div>
         </div>
       </div>
@@ -134,24 +142,28 @@
         <strong id="catCount">30 направлений</strong>
         <button class="catx-all" type="button" id="catxAll">Развернуть все</button>
       </div>
+      <div class="catx-list-note">
+        <span><b>В карточках — примеры групп.</b> Ассортимент шире: редкие позиции, OEM и свой бренд — под запрос.</span>
+        <a href="https://hyjj.shop/quote?source=website_catalog_more">Все, чего нет в списке →</a>
+      </div>
       <div id="catalogList">
     <section class="catx-group" id="g-home">
       <div class="catx-group-head">
         <span class="no">01</span>
         <h2>Дом, текстиль и расходники</h2>
-        <em>5 направлений</em>
+        <em>5 направлений · ассортимент шире</em>
       </div>
       <div class="catx-items">
         <article class="catx-item" id="cat-textile" data-cat="textile" data-search="домашний текстиль постельное белье полотенца пледы шторы ткани">
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-textile">
             <span class="catx-thumb"><img src="img/cat-textile.webp" srcset="img/cat-textile.webp 1x, img/cat-textile@2x.webp 2x" alt="Домашний текстиль" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Домашний текстиль</b><small>Постельное · Полотенца · Пледы · Шторы</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-textile" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Постельное</span><span>Полотенца</span><span>Пледы</span><span>Шторы</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Постельное</span><span>Полотенца</span><span>Пледы</span><span>Шторы</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Плотность, состав, усадку после стирки, цвет и комплектность по размеру.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#textile">Подробнее →</a>
@@ -165,12 +177,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-home">
             <span class="catx-thumb"><img src="img/cat-home.webp" srcset="img/cat-home.webp 1x, img/cat-home@2x.webp 2x" alt="Товары для дома" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Товары для дома</b><small>Посуда · Хранение · Кухня · Декор</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-home" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Посуда</span><span>Хранение</span><span>Кухня</span><span>Декор</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Посуда</span><span>Хранение</span><span>Кухня</span><span>Декор</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Комплектность, бой при перевозке, покрытие, запах и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#home">Подробнее →</a>
@@ -184,12 +196,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-furniture">
             <span class="catx-thumb"><img src="img/cat-furniture.webp" srcset="img/cat-furniture.webp 1x, img/cat-furniture@2x.webp 2x" alt="Мебель и фурнитура" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Мебель и фурнитура</b><small>Корпусная · Мягкая · Фурнитура · Столы</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-furniture" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Корпусная</span><span>Мягкая</span><span>Фурнитура</span><span>Столы</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Корпусная</span><span>Мягкая</span><span>Фурнитура</span><span>Столы</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Геометрию, покрытие, механизмы, фурнитуру и упаковку под перевозку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#furniture">Подробнее →</a>
@@ -203,12 +215,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-garden">
             <span class="catx-thumb"><img src="img/cat-garden.webp" srcset="img/cat-garden.webp 1x, img/cat-garden@2x.webp 2x" alt="Сад и огород" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Сад и огород</b><small>Садовый инструмент · Кашпо · Уличная мебель · Освещение</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-garden" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Садовый инструмент</span><span>Кашпо</span><span>Уличная мебель</span><span>Освещение</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Садовый инструмент</span><span>Кашпо</span><span>Уличная мебель</span><span>Освещение</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Материал, сборку, покрытие, нагрузку и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#garden">Подробнее →</a>
@@ -222,12 +234,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-chemistry">
             <span class="catx-thumb"><img src="img/cat-chemistry.webp" srcset="img/cat-chemistry.webp 1x, img/cat-chemistry@2x.webp 2x" alt="Бытовая химия и расходники" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Бытовая химия и расходники</b><small>Бытовая химия · Чистящие средства · Автохимия · Хозтовары</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-chemistry" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Бытовая химия</span><span>Чистящие средства</span><span>Автохимия</span><span>Хозтовары</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Бытовая химия</span><span>Чистящие средства</span><span>Автохимия</span><span>Хозтовары</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Состав, концентрацию, маркировку, срок годности и тару.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#chemistry">Подробнее →</a>
@@ -244,19 +256,19 @@
       <div class="catx-group-head">
         <span class="no">02</span>
         <h2>Одежда, обувь и аксессуары</h2>
-        <em>5 направлений</em>
+        <em>5 направлений · ассортимент шире</em>
       </div>
       <div class="catx-items">
         <article class="catx-item" id="cat-clothing" data-cat="clothing" data-search="одежда женская мужская детская аксессуары">
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-clothing">
             <span class="catx-thumb"><img src="img/cat-clothing.webp" srcset="img/cat-clothing.webp 1x, img/cat-clothing@2x.webp 2x" alt="Одежда" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Одежда</b><small>Женская · Мужская · Детская · Аксессуары</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-clothing" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Женская</span><span>Мужская</span><span>Детская</span><span>Аксессуары</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Женская</span><span>Мужская</span><span>Детская</span><span>Аксессуары</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Размерную сетку, посадку, ткань, швы, фурнитуру и соответствие образцу.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#clothing">Подробнее →</a>
@@ -270,12 +282,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-shoes">
             <span class="catx-thumb"><img src="img/cat-shoes.webp" srcset="img/cat-shoes.webp 1x, img/cat-shoes@2x.webp 2x" alt="Обувь" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Обувь</b><small>Кроссовки · Ботинки · Сандалии · Аксессуары</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-shoes" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Кроссовки</span><span>Ботинки</span><span>Сандалии</span><span>Аксессуары</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Кроссовки</span><span>Ботинки</span><span>Сандалии</span><span>Аксессуары</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Размерную сетку, материал верха и подошвы, качество швов, маркировку и упаковку по парам.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#shoes">Подробнее →</a>
@@ -289,12 +301,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-bags">
             <span class="catx-thumb"><img src="img/cat-bags.webp" srcset="img/cat-bags.webp 1x, img/cat-bags@2x.webp 2x" alt="Сумки и кожгалантерея" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Сумки и кожгалантерея</b><small>Сумки · Рюкзаки · Кошельки · Ремни</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-bags" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Сумки</span><span>Рюкзаки</span><span>Кошельки</span><span>Ремни</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Сумки</span><span>Рюкзаки</span><span>Кошельки</span><span>Ремни</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Материал, швы, фурнитуру, размеры и соответствие образцу.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#bags">Подробнее →</a>
@@ -308,12 +320,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-beauty">
             <span class="catx-thumb"><img src="img/cat-beauty.webp" srcset="img/cat-beauty.webp 1x, img/cat-beauty@2x.webp 2x" alt="Красота и гигиена" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Красота и гигиена</b><small>Косметика · Личная гигиена · Уход · Парфюмерия</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-beauty" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Косметика</span><span>Личная гигиена</span><span>Уход</span><span>Парфюмерия</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Косметика</span><span>Личная гигиена</span><span>Уход</span><span>Парфюмерия</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Состав, срок годности, консистенцию, упаковку и маркировку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#beauty">Подробнее →</a>
@@ -327,12 +339,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-jewelry">
             <span class="catx-thumb"><img src="img/cat-jewelry.webp" srcset="img/cat-jewelry.webp 1x, img/cat-jewelry@2x.webp 2x" alt="Ювелирные изделия и часы" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Ювелирные изделия и часы</b><small>Серебро · Бижутерия · Часы · Аксессуары</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-jewelry" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Серебро</span><span>Бижутерия</span><span>Часы</span><span>Аксессуары</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Серебро</span><span>Бижутерия</span><span>Часы</span><span>Аксессуары</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Пробу и покрытие, вставки, вес, замки, точность хода и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#jewelry">Подробнее →</a>
@@ -356,12 +368,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-building">
             <span class="catx-thumb"><img src="img/cat-building.webp" srcset="img/cat-building.webp 1x, img/cat-building@2x.webp 2x" alt="Строительство и отделка" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Строительство и отделка</b><small>Стройматериалы · Отделка · Крепёж · Кровля</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-building" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Стройматериалы</span><span>Отделка</span><span>Крепёж</span><span>Кровля</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Стройматериалы</span><span>Отделка</span><span>Крепёж</span><span>Кровля</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Геометрию, бой, влажность, партию и упаковку под контейнер.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#building">Подробнее →</a>
@@ -375,12 +387,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-plumbing">
             <span class="catx-thumb"><img src="img/cat-plumbing.webp" srcset="img/cat-plumbing.webp 1x, img/cat-plumbing@2x.webp 2x" alt="Сантехника и инженерия" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Сантехника и инженерия</b><small>Смесители · Трубы · Фитинги · Водонагреватели</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-plumbing" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Смесители</span><span>Трубы</span><span>Фитинги</span><span>Водонагреватели</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Смесители</span><span>Трубы</span><span>Фитинги</span><span>Водонагреватели</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Геометрию, резьбу, покрытие, давление и комплектность.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#plumbing">Подробнее →</a>
@@ -394,12 +406,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-electrical">
             <span class="catx-thumb"><img src="img/cat-electrical.webp" srcset="img/cat-electrical.webp 1x, img/cat-electrical@2x.webp 2x" alt="Электрика и освещение" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Электрика и освещение</b><small>Кабель · Автоматы · Розетки · Освещение</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-electrical" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Кабель</span><span>Автоматы</span><span>Розетки</span><span>Освещение</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Кабель</span><span>Автоматы</span><span>Розетки</span><span>Освещение</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Сечение, изоляцию, маркировку, сборку и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#electrical">Подробнее →</a>
@@ -413,12 +425,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-ppe">
             <span class="catx-thumb"><img src="img/cat-ppe.webp" srcset="img/cat-ppe.webp 1x, img/cat-ppe@2x.webp 2x" alt="Спецодежда и СИЗ" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Спецодежда и СИЗ</b><small>Костюмы · Перчатки · Защитная обувь · Каски</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-ppe" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Костюмы</span><span>Перчатки</span><span>Защитная обувь</span><span>Каски</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Костюмы</span><span>Перчатки</span><span>Защитная обувь</span><span>Каски</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Сертификаты ТР ТС, защитные свойства, размеры и маркировку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#ppe">Подробнее →</a>
@@ -435,19 +447,19 @@
       <div class="catx-group-head">
         <span class="no">04</span>
         <h2>Оборудование, инструмент и медицина</h2>
-        <em>5 направлений</em>
+        <em>5 направлений · ассортимент шире</em>
       </div>
       <div class="catx-items">
         <article class="catx-item" id="cat-industrial" data-cat="industrial" data-search="промышленное оборудование станки насосы пищевое упаковочное компрессор">
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-industrial">
             <span class="catx-thumb"><img src="img/cat-industrial.webp" srcset="img/cat-industrial.webp 1x, img/cat-industrial@2x.webp 2x" alt="Промышленное оборудование" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Промышленное оборудование</b><small>Станки · Насосы · Пищевое · Упаковочное</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-industrial" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Станки</span><span>Насосы</span><span>Пищевое</span><span>Упаковочное</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Станки</span><span>Насосы</span><span>Пищевое</span><span>Упаковочное</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Мощность, узлы, гидравлику, электрику, паспорт и упаковку под перевозку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#industrial">Подробнее →</a>
@@ -461,12 +473,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-tools">
             <span class="catx-thumb"><img src="img/cat-tools.webp" srcset="img/cat-tools.webp 1x, img/cat-tools@2x.webp 2x" alt="Инструмент и оборудование" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Инструмент и оборудование</b><small>Электроинструмент · Ручной · Оснастка</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-tools" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Электроинструмент</span><span>Ручной</span><span>Оснастка</span><span>Оснастка</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Электроинструмент</span><span>Ручной</span><span>Оснастка</span><span>Оснастка</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Мощность, АКБ, запуск под нагрузкой, точность и маркировку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#tools">Подробнее →</a>
@@ -480,12 +492,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-electronics">
             <span class="catx-thumb"><img src="img/cat-electronics.webp" srcset="img/cat-electronics.webp 1x, img/cat-electronics@2x.webp 2x" alt="Электроника и техника" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Электроника и техника</b><small>Бытовая техника · Гаджеты · Освещение · Кабели</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-electronics" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Бытовая техника</span><span>Гаджеты</span><span>Освещение</span><span>Кабели</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Бытовая техника</span><span>Гаджеты</span><span>Освещение</span><span>Кабели</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Зарядку, АКБ, мощность, маркировку, комплектность и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#electronics">Подробнее →</a>
@@ -499,12 +511,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-medical">
             <span class="catx-thumb"><img src="img/cat-medical.webp" srcset="img/cat-medical.webp 1x, img/cat-medical@2x.webp 2x" alt="Медицина и уход" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Медицина и уход</b><small>Медтехника · Реабилитация · Гигиена · Расходники</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-medical" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Медтехника</span><span>Реабилитация</span><span>Гигиена</span><span>Расходники</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Медтехника</span><span>Реабилитация</span><span>Гигиена</span><span>Расходники</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Сертификаты, точность измерений, комплектность и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#medical">Подробнее →</a>
@@ -518,12 +530,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-measure">
             <span class="catx-thumb"><img src="img/cat-measure.webp" srcset="img/cat-measure.webp 1x, img/cat-measure@2x.webp 2x" alt="Измерительные приборы" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Измерительные приборы</b><small>Мультиметры · Датчики · Весы · Калибровка</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-measure" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Мультиметры</span><span>Датчики</span><span>Весы</span><span>Калибровка</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Мультиметры</span><span>Датчики</span><span>Весы</span><span>Калибровка</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Диапазон, погрешность, питание, калибровку, маркировку и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#measure">Подробнее →</a>
@@ -547,12 +559,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-packaging">
             <span class="catx-thumb"><img src="img/cat-packaging.webp" srcset="img/cat-packaging.webp 1x, img/cat-packaging@2x.webp 2x" alt="Упаковка и расходники" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Упаковка и расходники</b><small>Тара · Упаковка · Одноразовые · Этикетки</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-packaging" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Тара</span><span>Упаковка</span><span>Одноразовые</span><span>Этикетки</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Тара</span><span>Упаковка</span><span>Одноразовые</span><span>Этикетки</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Плотность, размеры, качество печати и поведение при транспортировке.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#packaging">Подробнее →</a>
@@ -566,12 +578,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-horeca">
             <span class="catx-thumb"><img src="img/cat-horeca.webp" srcset="img/cat-horeca.webp 1x, img/cat-horeca@2x.webp 2x" alt="HoReCa и торговое оборудование" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>HoReCa и торговое оборудование</b><small>Кухонное оборудование · Посуда · Бар · Торговое</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-horeca" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Кухонное оборудование</span><span>Посуда</span><span>Бар</span><span>Торговое</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Кухонное оборудование</span><span>Посуда</span><span>Бар</span><span>Торговое</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Мощность, нержавейку, узлы, комплектность и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#horeca">Подробнее →</a>
@@ -585,12 +597,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-office">
             <span class="catx-thumb"><img src="img/cat-office.webp" srcset="img/cat-office.webp 1x, img/cat-office@2x.webp 2x" alt="Офис и канцелярия" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Офис и канцелярия</b><small>Канцелярия · Бумага · Офисные товары · Оргтехника</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-office" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Канцелярия</span><span>Бумага</span><span>Офисные товары</span><span>Оргтехника</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Канцелярия</span><span>Бумага</span><span>Офисные товары</span><span>Оргтехника</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Плотность, размеры, комплектность и качество печати.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#office">Подробнее →</a>
@@ -604,12 +616,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-promo">
             <span class="catx-thumb"><img src="img/cat-promo.webp" srcset="img/cat-promo.webp 1x, img/cat-promo@2x.webp 2x" alt="Сувениры и промо" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Сувениры и промо</b><small>Сумки · Кружки · Канцелярия · Электроника</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-promo" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Сумки</span><span>Кружки</span><span>Канцелярия</span><span>Электроника</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Сумки</span><span>Кружки</span><span>Канцелярия</span><span>Электроника</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Плотность, печать, цвет, сборку и комплектность.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#promo">Подробнее →</a>
@@ -633,12 +645,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-auto">
             <span class="catx-thumb"><img src="img/cat-auto.webp" srcset="img/cat-auto.webp 1x, img/cat-auto@2x.webp 2x" alt="Авто и мото" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Авто и мото</b><small>Аксессуары · Тюнинг · Расходники · Автоэлектроника</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-auto" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Аксессуары</span><span>Тюнинг</span><span>Расходники</span><span>Автоэлектроника</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Аксессуары</span><span>Тюнинг</span><span>Расходники</span><span>Автоэлектроника</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Совместимость, крепёж, электрику и комплектность.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#auto">Подробнее →</a>
@@ -652,12 +664,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-sport">
             <span class="catx-thumb"><img src="img/cat-sport.webp" srcset="img/cat-sport.webp 1x, img/cat-sport@2x.webp 2x" alt="Спорт и фитнес" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Спорт и фитнес</b><small>Тренажёры · Туризм · Реабилитация · Экипировка</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-sport" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Тренажёры</span><span>Туризм</span><span>Реабилитация</span><span>Экипировка</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Тренажёры</span><span>Туризм</span><span>Реабилитация</span><span>Экипировка</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Сварные швы, нагрузку, устойчивость, комплектность и маркировку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#sport">Подробнее →</a>
@@ -671,12 +683,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-kids">
             <span class="catx-thumb"><img src="img/cat-kids.webp" srcset="img/cat-kids.webp 1x, img/cat-kids@2x.webp 2x" alt="Детские товары" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Детские товары</b><small>Игрушки · Одежда · Товары для мам</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-kids" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Игрушки</span><span>Одежда</span><span>Товары для мам</span><span>Игрушки</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Игрушки</span><span>Одежда</span><span>Товары для мам</span><span>Игрушки</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Сертификаты, материалы, мелкие детали, прочность и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#kids">Подробнее →</a>
@@ -690,12 +702,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-pets">
             <span class="catx-thumb"><img src="img/cat-pets.webp" srcset="img/cat-pets.webp 1x, img/cat-pets@2x.webp 2x" alt="Товары для животных" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Товары для животных</b><small>Корм · Аксессуары · Уход · Игрушки</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-pets" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Корм</span><span>Аксессуары</span><span>Уход</span><span>Игрушки</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Корм</span><span>Аксессуары</span><span>Уход</span><span>Игрушки</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Состав, запах, герметичность, маркировку и срок годности.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#pets">Подробнее →</a>
@@ -719,12 +731,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-climate">
             <span class="catx-thumb"><img src="img/cat-climate.webp" srcset="img/cat-climate.webp 1x, img/cat-climate@2x.webp 2x" alt="Климат и вентиляция" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Климат и вентиляция</b><small>Кондиционеры · Вентиляция · Обогреватели · Комплектующие</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-climate" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Кондиционеры</span><span>Вентиляция</span><span>Обогреватели</span><span>Комплектующие</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Кондиционеры</span><span>Вентиляция</span><span>Обогреватели</span><span>Комплектующие</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Мощность, хладагент, шум, комплектность, крепления и упаковку.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#climate">Подробнее →</a>
@@ -738,12 +750,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-power">
             <span class="catx-thumb"><img src="img/cat-power.webp" srcset="img/cat-power.webp 1x, img/cat-power@2x.webp 2x" alt="Энергетика и ИБП" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Энергетика и ИБП</b><small>Генераторы · ИБП · Солнечные панели · Аккумуляторы</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-power" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Генераторы</span><span>ИБП</span><span>Солнечные панели</span><span>Аккумуляторы</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Генераторы</span><span>ИБП</span><span>Солнечные панели</span><span>Аккумуляторы</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Мощность, ресурс, защиту, комплектность, маркировку и условия отгрузки.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#power">Подробнее →</a>
@@ -757,12 +769,12 @@
           <button class="catx-toggle" type="button" aria-expanded="false" aria-controls="panel-security">
             <span class="catx-thumb"><img src="img/cat-security.webp" srcset="img/cat-security.webp 1x, img/cat-security@2x.webp 2x" alt="Безопасность и видеонаблюдение" width="160" height="120" loading="lazy" decoding="async"></span>
             <span class="catx-name"><b>Безопасность и видеонаблюдение</b><small>Камеры · Домофоны · Сигнализация · СКУД</small></span>
-            <span class="catx-meta">4 группы</span>
+            <span class="catx-meta">4 группы · ещё</span>
             <span class="catx-plus" aria-hidden="true">+</span>
           </button>
           <div class="catx-panel" id="panel-security" hidden>
             <div class="catx-panel-grid">
-              <div class="catx-subset"><b>Что входит</b><div class="catx-tags"><span>Камеры</span><span>Домофоны</span><span>Сигнализация</span><span>СКУД</span></div></div>
+              <div class="catx-subset"><b>Примеры групп</b><div class="catx-tags"><span>Камеры</span><span>Домофоны</span><span>Сигнализация</span><span>СКУД</span></div></div>
               <div class="catx-check"><b>Что проверяем</b><p>Разрешение, ночную съёмку, питание, совместимость и комплектность.</p></div>
               <div class="catx-actions">
                 <a class="catx-detail" href="categories.html#security">Подробнее →</a>
@@ -777,9 +789,9 @@
 
       </div>
       <div class="catx-empty" id="emptyState" hidden>
-        <strong>Ничего не нашли</strong>
-        <p>Опишите товар и объём — подберём фабрику под запрос, даже если направления здесь нет.</p>
-        <div><button type="button" id="catxReset">Сбросить поиск</button><a href="https://hyjj.shop/quote?source=website_catalog">Обсудить товар →</a></div>
+        <strong>Точного совпадения нет</strong>
+        <p>Это не значит, что позиции нет: в карточках — типовые направления, а не весь ассортимент. Опишите товар, объём и требования — подберём фабрику, даже если этого нет в списке.</p>
+        <div><button type="button" id="catxReset">Показать все направления</button><a href="https://hyjj.shop/quote?source=website_catalog_search">Описать товар →</a></div>
       </div>
       <div class="catx-missing">
         <div><b>Нет нужного направления?</b><span>30 направлений — это стартовые разделы, а не ограничение. Опишите позицию, объём и требования — подберём фабрику и вне каталога.</span></div>

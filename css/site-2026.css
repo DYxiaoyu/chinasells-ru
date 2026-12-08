@@ -797,8 +797,9 @@ button{cursor:pointer}
   .ix-process-media{min-height:440px;height:440px}
   .ix-cases{padding:64px 0}
   .ix-case-grid{grid-template-columns:1fr;grid-template-rows:auto}
-  .ix-case-big{grid-column:1;grid-row:auto;height:380px}
-  .ix-case-sm{grid-column:1;height:180px}
+  .ix-case-grid .ix-case-big,.ix-case-grid .ix-case-sm{grid-column:1/-1;grid-row:auto}
+  .ix-case-big{height:380px}
+  .ix-case-sm{height:180px}
   .ix-proof-strip{grid-template-columns:1fr 1fr;height:auto}
   .ix-proof-item{height:220px}
   .ix-proof-head{width:calc(100% - 48px)}
@@ -902,7 +903,15 @@ button{cursor:pointer}
   .ix-cases-head .ix-text-link{margin-top:14px}
   .ix-case-big{height:340px}
   .ix-case-big h3{font-size:18px}
-  .ix-case-sm{grid-template-columns:40% 60%;height:170px}
+  .ix-case-big .num{white-space:nowrap}
+  .ix-case-big .chip{white-space:nowrap}
+  .ix-case-sm{grid-template-columns:1fr;grid-template-rows:200px auto;height:auto}
+  .ix-case-sm .ph{height:200px}
+  .ix-case-sm .tx{padding:18px 18px 22px;justify-content:flex-start}
+  .ix-case-sm .tag{font-size:10px;letter-spacing:.14em;margin-bottom:0}
+  .ix-case-sm h3{font-size:17px;margin-top:10px}
+  .ix-case-sm p{font-size:12.5px;margin-top:10px}
+  .ix-case-sm .go{font-size:10px;margin-top:14px;white-space:nowrap}
   .ix-proof{padding-top:38px}
   .ix-proof-head{display:block}
   .ix-proof-head .ix-text-link{display:inline-block;margin-top:10px}

@@ -19,17 +19,24 @@
   var state = { type: 'bug', busy: false };
 
   var CSS = [
-    '.csfb-open{width:34px;height:34px;margin-left:6px;padding:0;display:inline-flex;align-items:center;justify-content:center;',
-    'border:1px solid rgba(255,255,255,.26);border-radius:50%;background:transparent;color:#fff;opacity:.85;',
-    'transition:border-color .18s ease,background .18s ease,opacity .18s ease;flex:0 0 auto;line-height:0}',
-    '.csfb-open:hover{opacity:1;border-color:#fff;background:rgba(255,255,255,.08)}',
-    '.csfb-open svg{width:15px;height:15px;display:block}',
-    '.csfb-mobile{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 0;',
-    'border:0;border-bottom:1px solid rgba(255,255,255,.09);background:transparent;color:inherit;font-size:13px;text-align:left}',
-    '.csfb-float{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;',
-    'height:40px;padding:0 16px;border:1px solid rgba(13,27,40,.2);border-radius:999px;background:#fffdf6;color:#0d1b28;',
-    'font-size:12px;font-weight:600;letter-spacing:.02em;box-shadow:0 10px 26px rgba(0,0,0,.24)}',
-    '.csfb-float svg{width:15px;height:15px}',
+    // 页脚低调文字入口（与版权行同排，右对齐）
+    '.csfb-footer{margin-left:auto;padding:0;border:0;background:none;font-size:9.5px;letter-spacing:.02em;',
+    'color:rgba(255,255,255,.42);text-decoration:underline;text-decoration-color:rgba(255,255,255,.2);',
+    'text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease;white-space:nowrap}',
+    '.csfb-footer:hover{color:rgba(255,255,255,.92);text-decoration-color:rgba(255,255,255,.6)}',
+    // 移动端菜单底部的小字入口
+    '.csfb-mobile{display:flex;align-items:center;gap:7px;width:100%;margin-top:10px;padding:9px 0 0;',
+    'border:0;border-top:1px solid rgba(255,255,255,.07);background:transparent;color:rgba(255,255,255,.5);',
+    'font-size:11px;text-align:left;transition:color .18s ease}',
+    '.csfb-mobile:hover{color:rgba(255,255,255,.85)}',
+    '.csfb-mobile svg{width:12px;height:12px;flex:0 0 12px}',
+    // 404 等无页脚页面的兜底入口：描边胶囊，弱化存在感
+    '.csfb-float{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:7px;',
+    'height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.26);border-radius:999px;',
+    'background:rgba(7,17,26,.55);color:rgba(255,255,255,.72);font-size:11px;letter-spacing:.02em;',
+    '-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .18s ease,color .18s ease}',
+    '.csfb-float:hover{border-color:rgba(255,255,255,.6);color:#fff}',
+    '.csfb-float svg{width:12px;height:12px}',
 
     '.csfb-mask{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;',
     'background:rgba(7,17,26,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
@@ -80,8 +87,10 @@
     '.csfb-form{padding:16px 18px 26px}',
     '.csfb-textarea{min-height:88px}',
     '.csfb-submit{width:100%;margin-left:0}',
-    '.csfb-float{right:14px;bottom:14px;height:44px;padding:0 14px}',
-    '}'
+    '.csfb-float{right:12px;bottom:12px;height:32px;padding:0 12px;font-size:10.5px}',
+    '}',
+    // 页脚在 980px 以下改为竖排，反馈链接跟随左对齐，避免被推到右边
+    '@media (max-width:980px){.csfb-footer{margin-left:0}}'
   ].join('');
 
   function injectStyle() {
@@ -92,7 +101,7 @@
   }
 
   var ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.3-.7L3 21l1.8-4.6A8.2 8.2 0 0 1 3.6 11.5a8.4 8.4 0 0 1 8.4-8.4h.4a8.4 8.4 0 0 1 8.6 8.4z"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2 21.2 20H2.8z"/><path d="M12 9.8v4.3"/><path d="M12 17h.01"/></svg>';
 
   function buildModal() {
     var mask = document.createElement('div');
@@ -263,39 +272,43 @@
   function mount() {
     injectStyle();
 
-    var nav = document.querySelector('.ix-nav');
+    var footerBottom = document.querySelector('.ix-footer-bottom');
     var mobile = document.getElementById('mobileMenu');
+    var placed = false;
 
-    if (nav) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'csfb-open';
-      button.title = 'Сообщить об ошибке или предложении';
-      button.setAttribute('aria-label', 'Сообщить об ошибке или предложении');
-      button.innerHTML = ICON;
-      button.addEventListener('click', open);
-      var cta = nav.querySelector('a.cta');
-      if (cta) nav.insertBefore(button, cta);
-      else nav.appendChild(button);
+    // 主入口：页脚版权行右侧的小字链接，不抢导航 CTA 的注意力
+    if (footerBottom) {
+      var footerButton = document.createElement('button');
+      footerButton.type = 'button';
+      footerButton.className = 'csfb-footer';
+      footerButton.textContent = 'Нашли ошибку или есть идея?';
+      footerButton.setAttribute('aria-label', 'Сообщить об ошибке или предложении');
+      footerButton.addEventListener('click', open);
+      footerBottom.appendChild(footerButton);
+      placed = true;
     }
 
+    // 移动端汉堡菜单：放在申请按钮下方，弱化为一行小字
     if (mobile) {
       var mobileButton = document.createElement('button');
       mobileButton.type = 'button';
       mobileButton.className = 'csfb-mobile';
       mobileButton.innerHTML =
-        '<span>Сообщить о проблеме</span><span aria-hidden="true">' + ICON + '</span>';
+        ICON +
+        '<span>Сообщить об ошибке или предложении</span>';
       mobileButton.addEventListener('click', open);
       var mobileCta = mobile.querySelector('a.cta');
-      if (mobileCta) mobile.insertBefore(mobileButton, mobileCta);
+      if (mobileCta) mobileCta.insertAdjacentElement('afterend', mobileButton);
       else mobile.appendChild(mobileButton);
+      placed = true;
     }
 
-    if (!nav && !mobile) {
+    // 404 等没有页脚的页面：右下角描边小胶囊兜底
+    if (!placed) {
       var floatButton = document.createElement('button');
       floatButton.type = 'button';
       floatButton.className = 'csfb-float';
-      floatButton.innerHTML = ICON + '<span>Обратная связь</span>';
+      floatButton.innerHTML = ICON + '<span>Сообщить об ошибке</span>';
       floatButton.addEventListener('click', open);
       document.body.appendChild(floatButton);
     }
